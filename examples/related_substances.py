@@ -62,7 +62,8 @@ def main() -> None:
     total_imp = 0.0
     for p, pc in zip(peaks, pct):
         rrt = p.retention_time / api.retention_time
-        sn = 2.0 * p.height / noise
+        sn = c.signal_to_noise(p.height, noise) if hasattr(c, "signal_to_noise") \
+            else 2.0 * p.height / noise
         if p is api:
             label = "principal peak"
         elif pc < DISREGARD:
